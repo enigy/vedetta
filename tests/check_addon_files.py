@@ -41,8 +41,8 @@ assert (APP / "Dockerfile").exists() and (APP / "run.sh").exists()
 # Home Assistant downloads the signed images built by GitHub (.github/workflows/images.yml): the name in config.yaml is the one
 # the workflow pushes, and the workflow builds every architecture config.yaml promises (a missing one would fail to install)
 images = load(ROOT / ".github" / "workflows" / "images.yml")
-assert cfg.get("image") == "ghcr.io/sived80/{arch}-vedetta", "config.yaml: image"
-assert "ghcr.io/sived80/${{ matrix.arch }}-vedetta" in (ROOT / ".github" / "workflows" / "images.yml").read_text(encoding="utf-8")
+assert cfg.get("image") == "ghcr.io/enigy/{arch}-vedetta", "config.yaml: image"
+assert "ghcr.io/enigy/${{ matrix.arch }}-vedetta" in (ROOT / ".github" / "workflows" / "images.yml").read_text(encoding="utf-8")
 built = {m["arch"] for m in images["jobs"]["image"]["strategy"]["matrix"]["include"]}
 assert set(cfg["arch"]) <= built, ("architectures without an image", set(cfg["arch"]) - built)
 
